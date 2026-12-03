@@ -3,7 +3,13 @@ packages:
   - "packages/*"
 
 allowBuilds:
+  "@prisma/client": false
+  "@prisma/engines": false
+  "@scarf/scarf": false
+  core-js-pure: false
   esbuild: true
+  msgpackr-extract: false
+  prisma: false
 
 overrides:
   "@babel/core": "^7.29.6"

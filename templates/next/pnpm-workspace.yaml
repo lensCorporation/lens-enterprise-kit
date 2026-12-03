@@ -3,7 +3,13 @@ packages:
   - "packages/*"
 
 allowBuilds:
+  "@prisma/client": false
+  "@prisma/engines": false
+  "@scarf/scarf": false
+  browser-tabs-lock: false
   esbuild: true
+  msgpackr-extract: false
+  prisma: false
 
 overrides:
   "@humanfs/node": "^0.16.8"
