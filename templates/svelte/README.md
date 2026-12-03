@@ -29,6 +29,9 @@ This template provides a **monorepo setup** for building scalable full-stack app
 ✅ **One-Click Deploy to Vercel**
 
 ## 🚀 Getting Started
+
+Use Node.js 22.17 or later and the pnpm version pinned in `package.json`.
+
 ### 1️⃣ Install Dependencies
 ```sh
 pnpm install

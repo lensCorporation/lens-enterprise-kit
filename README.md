@@ -34,6 +34,8 @@ This Turborepo has some additional tools already setup for you:
 
 ### Build
 
+Use Node.js 22.17 or later and the pnpm version pinned in `package.json`.
+
 To build all apps and packages, run the following command:
 
 ```
