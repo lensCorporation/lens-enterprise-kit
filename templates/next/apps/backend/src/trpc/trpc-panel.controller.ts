@@ -1,26 +1,20 @@
-import { All, Controller, Inject, OnModuleInit } from '@nestjs/common';
-import { renderTrpcPanel } from 'trpc-panel';
-import { AnyRouter } from '@trpc/server';
-import { AppRouterHost } from 'nestjs-trpc';
+import { Controller, Get, Header, NotFoundException } from '@nestjs/common';
 import { ApiExcludeController } from '@nestjs/swagger';
- 
+import { AppRouterHost } from 'nestjs-trpc';
+
 @ApiExcludeController()
 @Controller()
-export class TrpcPanelController implements OnModuleInit {
-  private appRouter!: AnyRouter;
- 
-  constructor(
-    @Inject(AppRouterHost) private readonly appRouterHost: AppRouterHost,
-  ) {}
- 
-  onModuleInit() {
-    this.appRouter = this.appRouterHost.appRouter;
-  }
- 
-  @All('/panel')
-  panel(): string {
-    return renderTrpcPanel(this.appRouter, {
-      url: 'http://localhost/trpc',
-    });
+export class TrpcPanelController {
+  constructor(private readonly appRouterHost: AppRouterHost) {}
+
+  @Get('/panel')
+  @Header('Cache-Control', 'no-store')
+  async panel(): Promise<string> {
+    if (process.env.NODE_ENV !== 'development') {
+      throw new NotFoundException();
+    }
+
+    const { renderTrpcPanel } = await import('axpanel-trpc');
+    return renderTrpcPanel(this.appRouterHost.appRouter, { url: '/trpc' });
   }
 }
